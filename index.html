@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>今の恋、どうしたらいい？｜紬の無料恋愛診断</title>
+<meta name="description" content="片想い・復縁・曖昧な関係・音信不通。タロット×ホロスコープで、今の恋を整理する無料恋愛診断。">
+<meta property="og:title" content="今の恋、どうしたらいい？｜紬の無料恋愛診断">
+<meta property="og:description" content="曖昧な関係に、終止符を。報われない恋から抜け出すヒントを。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Shippori+Mincho:wght@400;500;600;700&family=Zen+Maru+Gothic:wght@400;500;700&family=Italianno&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg-deepest: #0d0820;
+    --bg-deep: #1a103a;
+    --bg-mid: #28194e;
+    --bg-soft: #3a2868;
+    --purple-light: #c9b3e8;
+    --purple-mid: #a085d4;
+    --purple-deep: #7c5cb8;
+    --pink-light: #f8d4e3;
+    --pink-mid: #f0a5c5;
+    --pink-deep: #d97aa8;
+    --rose: #e8a3c5;
+    --gold: #e8c989;
+    --gold-light: #f5dfa8;
+    --gold-deep: #c9a558;
+    --gold-dark: #8b6f2f;
+    --text-main: #faf3fa;
+    --text-soft: #d4c5e8;
+    --text-muted: #9b8db5;
+    --text-gold: #e8c989;
+    --serif: 'Shippori Mincho', '游明朝', 'Yu Mincho', serif;
+    --maru: 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', sans-serif;
+    --serif-en: 'Cormorant Garamond', serif;
+    --cinzel: 'Cinzel', serif;
+    --script: 'Italianno', cursive;
+  }
+
+  html, body {
+    font-family: var(--maru);
+    background: var(--bg-deepest);
+    color: var(--text-main);
+    line-height: 1.85;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background:
+      radial-gradient(ellipse at 15% 8%, rgba(184, 156, 219, 0.3) 0%, transparent 45%),
+      radial-gradient(ellipse at 85% 20%, rgba(245, 198, 220, 0.22) 0%, transparent 40%),
+      radial-gradient(ellipse at 50% 50%, rgba(232, 201, 137, 0.1) 0%, transparent 50%),
+      radial-gradient(ellipse at 20% 90%, rgba(160, 133, 212, 0.25) 0%, transparent 55%),
+      linear-gradient(180deg, #0d0820 0%, #1a103a 25%, #28194e 50%, #1a103a 75%, #0d0820 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    position: relative;
+  }
+
+  /* ===== 背景の固定装飾 ===== */
+  .bg-fixed {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100vh;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  /* 大きなホロスコープ円 */
+  .horoscope-bg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 600px;
+    opacity: 0.08;
+    animation: rotateSlow 120s linear infinite;
+  }
+  @keyframes rotateSlow {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+  }
+
+  /* 月 */
+  .bg-moon {
+    position: absolute;
+    top: 60px;
+    right: -50px;
+    width: 220px;
+    height: 220px;
+    opacity: 0.3;
+  }
+
+  /* 紫の煙（複数） */
+  .smoke {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(40px);
+    opacity: 0.4;
+    animation: smokeFloat 20s ease-in-out infinite;
+  }
+  .smoke-1 {
+    top: 10%; left: -10%;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(160, 133, 212, 0.5), transparent);
+  }
+  .smoke-2 {
+    bottom: 20%; right: -15%;
+    width: 350px; height: 350px;
+    background: radial-gradient(circle, rgba(240, 165, 197, 0.4), transparent);
+    animation-delay: -7s;
+  }
+  .smoke-3 {
+    top: 50%; left: 50%;
+    width: 250px; height: 250px;
+    background: radial-gradient(circle, rgba(232, 201, 137, 0.25), transparent);
+    animation-delay: -13s;
+  }
+  @keyframes smokeFloat {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(40px, -30px) scale(1.1); }
+    66% { transform: translate(-30px, 40px) scale(0.95); }
+  }
+
+  /* 星 */
+  .stars {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.6;
+    animation: twinkle 3s ease-in-out infinite;
+  }
+  .star.gold { background: var(--gold-light); box-shadow: 0 0 4px var(--gold); }
+  .star.pink { background: var(--pink-light); box-shadow: 0 0 4px var(--pink-mid); }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.2; transform: scale(0.8); }
+    50% { opacity: 0.95; transform: scale(1.2); }
+  }
+
+  .container {
+    max-width: 540px;
+    margin: 0 auto;
+    padding: 0 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ===== ヒーロー ===== */
+  .hero {
+    padding: 40px 8px 30px;
+    text-align: center;
+    position: relative;
+  }
+
+  .hero-deco-top {
+    margin-bottom: 12px;
+    color: var(--gold);
+    font-size: 22px;
+    letter-spacing: 0.5em;
+    opacity: 0.85;
+  }
+
+  /* タロットカード装飾（ヒーロー上部） */
+  .hero-tarot-deco {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 24px;
+    height: 30px;
+  }
+  .tarot-mini {
+    font-family: var(--cinzel);
+    font-size: 10px;
+    letter-spacing: 0.4em;
+    color: var(--gold-light);
+    opacity: 0.7;
+  }
+
+  /* ペンタクル装飾 */
+  .pentacle {
+    width: 30px;
+    height: 30px;
+    opacity: 0.7;
+  }
+
+  .icon-wrap {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    margin: 0 auto 24px;
+  }
+  .icon-orbit {
+    position: absolute;
+    inset: -30px;
+    border: 1px dashed rgba(232, 201, 137, 0.5);
+    border-radius: 50%;
+    animation: rotateSlow 40s linear infinite;
+  }
+  .icon-orbit::before, .icon-orbit::after {
+    content: "✦";
+    position: absolute;
+    color: var(--gold-light);
+    font-size: 14px;
+    text-shadow: 0 0 8px var(--gold);
+  }
+  .icon-orbit::before { top: -8px; left: 50%; transform: translateX(-50%); }
+  .icon-orbit::after { bottom: -8px; left: 50%; transform: translateX(-50%); }
+
+  .icon-glow {
+    position: absolute;
+    inset: -20px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(245, 198, 220, 0.5) 0%, rgba(184, 156, 219, 0.35) 40%, transparent 70%);
+    animation: pulse 4s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 0.7; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.05); }
+  }
+  .icon-ring {
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
+    border: 1px solid var(--gold);
+    opacity: 0.7;
+  }
+  .icon-ring::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border-radius: 50%;
+    border: 1px solid rgba(245, 198, 220, 0.4);
+  }
+  .hero-icon {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    position: relative;
+    z-index: 2;
+    border: 2px solid rgba(245, 198, 220, 0.6);
+    box-shadow:
+      0 0 30px rgba(184, 156, 219, 0.7),
+      0 0 60px rgba(245, 198, 220, 0.4);
+    animation: float 6s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+
+  .hero-name {
+    font-family: var(--script);
+    font-size: 42px;
+    color: var(--gold-light);
+    margin-bottom: 4px;
+    line-height: 1;
+    text-shadow: 0 0 25px rgba(232, 201, 137, 0.5);
+  }
+  .hero-subname {
+    font-family: var(--cinzel);
+    font-size: 10px;
+    letter-spacing: 0.55em;
+    color: var(--text-soft);
+    margin-bottom: 12px;
+  }
+  .hero-japanese {
+    font-family: var(--serif);
+    font-size: 13px;
+    letter-spacing: 0.4em;
+    color: var(--gold-light);
+    margin-bottom: 32px;
+    opacity: 0.85;
+  }
+
+  /* オーナメント区切り線 */
+  .ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 22px 0;
+    gap: 12px;
+  }
+  .ornament .line {
+    flex: 0 1 70px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .ornament .symbol {
+    color: var(--gold);
+    font-size: 14px;
+    letter-spacing: 0.2em;
+  }
+
+  /* メインコピー：縦書き風アクセント */
+  .hero-copy-wrap {
+    position: relative;
+    margin: 30px 0 24px;
+  }
+  .hero-copy {
+    font-family: var(--serif);
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 1.55;
+    letter-spacing: 0.08em;
+    color: var(--text-main);
+    text-shadow: 0 0 30px rgba(184, 156, 219, 0.3);
+  }
+  .hero-copy .accent {
+    font-family: var(--serif);
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--pink-light) 0%, var(--gold-light) 50%, var(--pink-mid) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    position: relative;
+    padding: 0 4px;
+  }
+
+  .hero-sub {
+    font-size: 14px;
+    color: var(--text-soft);
+    margin-bottom: 32px;
+    line-height: 2;
+    letter-spacing: 0.08em;
+  }
+  .hero-sub .gold {
+    color: var(--gold-light);
+    font-weight: 500;
+    font-family: var(--serif);
+  }
+
+  /* ===== 占術紹介セクション（新規） ===== */
+  .divination-intro {
+    margin: 40px auto;
+    text-align: center;
+    position: relative;
+  }
+  .divination-cards {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 24px 0;
+  }
+  .div-card {
+    background: linear-gradient(135deg, rgba(61, 45, 110, 0.7) 0%, rgba(46, 33, 85, 0.7) 100%);
+    border: 1px solid var(--gold);
+    border-radius: 4px;
+    padding: 14px 8px;
+    width: 90px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  }
+  .div-card::before {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border: 1px solid rgba(232, 201, 137, 0.3);
+    border-radius: 2px;
+    pointer-events: none;
+  }
+  .div-card-symbol {
+    font-size: 24px;
+    color: var(--gold-light);
+    margin-bottom: 6px;
+    line-height: 1;
+  }
+  .div-card-jp {
+    font-family: var(--serif);
+    font-size: 13px;
+    color: var(--text-main);
+    letter-spacing: 0.15em;
+    font-weight: 500;
+  }
+  .div-card-en {
+    font-family: var(--cinzel);
+    font-size: 8px;
+    color: var(--text-muted);
+    letter-spacing: 0.3em;
+    margin-top: 2px;
+  }
+
+  /* ===== 診断について ===== */
+  .about {
+    padding: 30px 16px 50px;
+    text-align: center;
+  }
+  .about-eyebrow {
+    font-family: var(--cinzel);
+    font-size: 11px;
+    letter-spacing: 0.5em;
+    color: var(--gold-light);
+    margin-bottom: 14px;
+  }
+  .about-headline {
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.7;
+    margin-bottom: 26px;
+    letter-spacing: 0.08em;
+  }
+  .about-headline .small {
+    font-family: var(--serif);
+    font-size: 13px;
+    display: block;
+    color: var(--gold-light);
+    letter-spacing: 0.4em;
+    margin-bottom: 8px;
+    font-weight: 400;
+  }
+  .about-text {
+    font-size: 14.5px;
+    color: var(--text-soft);
+    line-height: 2.05;
+    letter-spacing: 0.06em;
+  }
+  .about-text + .about-text { margin-top: 14px; }
+  .about-text .pink { color: var(--pink-light); font-family: var(--serif); }
+
+  .target-list {
+    margin: 36px auto 0;
+    max-width: 380px;
+    text-align: left;
+    background:
+      linear-gradient(135deg, rgba(61, 45, 110, 0.55) 0%, rgba(46, 33, 85, 0.55) 100%);
+    border: 1px solid rgba(232, 201, 137, 0.4);
+    border-radius: 8px;
+    padding: 30px 28px;
+    backdrop-filter: blur(10px);
+    position: relative;
+  }
+  .target-list::before, .target-list::after {
+    content: "";
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    border: 1px solid var(--gold);
+  }
+  .target-list::before {
+    top: -1px; left: -1px;
+    border-right: none;
+    border-bottom: none;
+  }
+  .target-list::after {
+    bottom: -1px; right: -1px;
+    border-left: none;
+    border-top: none;
+  }
+
+  .target-list-title {
+    font-family: var(--cinzel);
+    font-size: 12px;
+    letter-spacing: 0.4em;
+    color: var(--gold-light);
+    margin-bottom: 16px;
+    text-align: center;
+  }
+  .target-list-jp {
+    font-family: var(--serif);
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--text-soft);
+    text-align: center;
+    margin-bottom: 18px;
+    display: block;
+  }
+  .target-list ul {
+    list-style: none;
+  }
+  .target-list li {
+    font-size: 13.5px;
+    color: var(--text-main);
+    padding: 8px 0 8px 26px;
+    position: relative;
+    line-height: 1.75;
+  }
+  .target-list li::before {
+    content: "❋";
+    position: absolute;
+    left: 4px;
+    color: var(--pink-mid);
+    font-size: 11px;
+    top: 11px;
+  }
+
+  /* ===== CTAボタン ===== */
+  .cta-btn-wrap {
+    position: relative;
+    display: inline-block;
+  }
+  .cta-btn-wrap::before, .cta-btn-wrap::after {
+    content: "✧";
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--gold-light);
+    font-size: 16px;
+    animation: twinkle 2s ease-in-out infinite;
+  }
+  .cta-btn-wrap::before { left: -28px; }
+  .cta-btn-wrap::after { right: -28px; animation-delay: -1s; }
+
+  .cta-btn {
+    display: inline-block;
+    padding: 18px 56px;
+    background: linear-gradient(135deg, #c9b3e8 0%, #f0a5c5 50%, #e8c989 100%);
+    color: #28194e;
+    font-family: var(--serif);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow:
+      0 4px 24px rgba(184, 156, 219, 0.5),
+      0 0 50px rgba(245, 198, 220, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    position: relative;
+  }
+  .cta-btn:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 6px 32px rgba(184, 156, 219, 0.7),
+      0 0 60px rgba(245, 198, 220, 0.6);
+  }
+
+  .cta-wrap {
+    text-align: center;
+    margin: 44px 0 30px;
+  }
+  .cta-note {
+    font-size: 11px;
+    color: var(--gold-light);
+    margin-top: 20px;
+    letter-spacing: 0.25em;
+    opacity: 0.85;
+    font-family: var(--cinzel);
+  }
+  .cta-note::before, .cta-note::after {
+    content: "─";
+    margin: 0 8px;
+    opacity: 0.5;
+  }
+
+  /* ===== 診断画面 ===== */
+  .quiz-screen {
+    display: none;
+    padding: 60px 16px 40px;
+    min-height: 100vh;
+  }
+  .quiz-screen.active { display: block; }
+
+  .progress-wrap {
+    text-align: center;
+    margin-bottom: 36px;
+  }
+  .progress-text {
+    font-family: var(--cinzel);
+    font-size: 12px;
+    letter-spacing: 0.4em;
+    color: var(--gold-light);
+    margin-bottom: 14px;
+  }
+  .progress-bar {
+    width: 100%;
+    max-width: 320px;
+    margin: 0 auto;
+    height: 2px;
+    background: rgba(184, 156, 219, 0.2);
+    border-radius: 2px;
+    overflow: hidden;
+    position: relative;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--purple-mid), var(--pink-mid), var(--gold));
+    width: 0%;
+    transition: width 0.6s ease;
+  }
+
+  .question-card {
+    background: linear-gradient(135deg, rgba(61, 45, 110, 0.5) 0%, rgba(46, 33, 85, 0.5) 100%);
+    border: 1px solid rgba(232, 201, 137, 0.35);
+    border-radius: 10px;
+    padding: 36px 24px 28px;
+    backdrop-filter: blur(10px);
+    margin-bottom: 24px;
+    position: relative;
+  }
+  .question-card::before, .question-card::after {
+    content: "";
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    border: 1px solid var(--gold);
+  }
+  .question-card::before {
+    top: -1px; left: -1px;
+    border-right: none;
+    border-bottom: none;
+  }
+  .question-card::after {
+    bottom: -1px; right: -1px;
+    border-left: none;
+    border-top: none;
+  }
+  .question-card-symbol {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--bg-deep);
+    color: var(--gold);
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    border: 1px solid rgba(232, 201, 137, 0.5);
+  }
+
+  .question {
+    font-family: var(--serif);
+    font-size: 19px;
+    font-weight: 500;
+    line-height: 1.85;
+    margin-bottom: 30px;
+    text-align: center;
+    letter-spacing: 0.04em;
+  }
+  .question-num {
+    display: block;
+    font-family: var(--cinzel);
+    font-size: 14px;
+    color: var(--gold-light);
+    letter-spacing: 0.5em;
+    margin-bottom: 14px;
+    font-weight: 500;
+  }
+  .question-num::before, .question-num::after {
+    content: "─";
+    margin: 0 10px;
+    color: var(--gold);
+    opacity: 0.6;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .option {
+    background: rgba(46, 33, 85, 0.6);
+    border: 1px solid rgba(184, 156, 219, 0.3);
+    color: var(--text-main);
+    font-family: var(--maru);
+    font-size: 14.5px;
+    font-weight: 400;
+    padding: 17px 22px 17px 44px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: left;
+    line-height: 1.65;
+    letter-spacing: 0.04em;
+    backdrop-filter: blur(10px);
+    width: 100%;
+    position: relative;
+  }
+  .option::before {
+    content: "❋";
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--pink-mid);
+    font-size: 13px;
+    transition: all 0.3s ease;
+  }
+  .option:hover {
+    background: rgba(184, 156, 219, 0.2);
+    border-color: var(--gold);
+    transform: translateX(4px);
+    box-shadow: 0 4px 16px rgba(232, 201, 137, 0.2);
+  }
+  .option:hover::before {
+    color: var(--gold);
+    transform: translateY(-50%) rotate(72deg);
+  }
+
+  .back-link {
+    display: inline-block;
+    color: var(--text-muted);
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-decoration: none;
+    margin-top: 16px;
+    cursor: pointer;
+    transition: color 0.2s;
+    font-family: var(--cinzel);
+  }
+  .back-link:hover { color: var(--pink-mid); }
+
+  /* ===== ローディング ===== */
+  .loading-screen {
+    display: none;
+    padding: 80px 24px;
+    text-align: center;
+    min-height: 80vh;
+  }
+  .loading-screen.active { display: block; }
+
+  /* タロットカード裏面が3枚並ぶ演出 */
+  .tarot-spread {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin: 0 auto 36px;
+  }
+  .tarot-card-back {
+    width: 70px;
+    height: 105px;
+    background: linear-gradient(135deg, #28194e 0%, #1a103a 100%);
+    border: 1.5px solid var(--gold);
+    border-radius: 6px;
+    position: relative;
+    box-shadow: 0 4px 20px rgba(184, 156, 219, 0.4);
+    animation: cardFlip 1.8s ease-in-out infinite;
+  }
+  .tarot-card-back::before {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border: 1px solid rgba(232, 201, 137, 0.4);
+    border-radius: 4px;
+  }
+  .tarot-card-back::after {
+    content: "✦";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: var(--gold-light);
+    font-size: 20px;
+    text-shadow: 0 0 10px var(--gold);
+  }
+  .tarot-card-back:nth-child(1) { animation-delay: 0s; }
+  .tarot-card-back:nth-child(2) { animation-delay: -0.6s; }
+  .tarot-card-back:nth-child(3) { animation-delay: -1.2s; }
+  @keyframes cardFlip {
+    0%, 100% { transform: translateY(0) rotateY(0deg); box-shadow: 0 4px 20px rgba(184, 156, 219, 0.4); }
+    50% { transform: translateY(-10px) rotateY(180deg); box-shadow: 0 8px 30px rgba(245, 198, 220, 0.6); }
+  }
+
+  .loading-text {
+    font-family: var(--serif);
+    font-size: 17px;
+    color: var(--text-main);
+    letter-spacing: 0.3em;
+    margin-bottom: 14px;
+    animation: fadeInOut 2s ease-in-out infinite;
+  }
+  @keyframes fadeInOut {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+  .loading-sub {
+    font-family: var(--cinzel);
+    color: var(--gold-light);
+    font-size: 11px;
+    letter-spacing: 0.5em;
+  }
+  .loading-script {
+    font-family: var(--script);
+    font-size: 28px;
+    color: var(--pink-light);
+    margin-top: 14px;
+    text-shadow: 0 0 15px rgba(245, 198, 220, 0.4);
+  }
+
+  /* ===== 結果画面 ===== */
+  .result-screen {
+    display: none;
+    padding: 50px 16px 40px;
+  }
+  .result-screen.active { display: block; }
+
+  /* 引いたタロットカード演出 */
+  .result-tarot {
+    position: relative;
+    width: 160px;
+    height: 240px;
+    margin: 0 auto 24px;
+    perspective: 1000px;
+  }
+  .result-tarot-card {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #3a2868 0%, #28194e 60%, #1a103a 100%);
+    border: 2px solid var(--gold);
+    border-radius: 8px;
+    position: relative;
+    box-shadow:
+      0 12px 40px rgba(0, 0, 0, 0.6),
+      0 0 30px rgba(232, 201, 137, 0.3),
+      inset 0 0 20px rgba(184, 156, 219, 0.15);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    animation: cardReveal 1s ease-out;
+  }
+  @keyframes cardReveal {
+    from { opacity: 0; transform: rotateY(-180deg) translateY(-30px); }
+    to { opacity: 1; transform: rotateY(0) translateY(0); }
+  }
+  .result-tarot-card::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 1px solid rgba(232, 201, 137, 0.5);
+    border-radius: 4px;
+    pointer-events: none;
+  }
+  .result-tarot-num {
+    font-family: var(--cinzel);
+    font-size: 14px;
+    color: var(--gold-light);
+    letter-spacing: 0.4em;
+    margin-bottom: 8px;
+    z-index: 2;
+  }
+  .result-tarot-symbol {
+    width: 70px;
+    height: 70px;
+    margin-bottom: 10px;
+    z-index: 2;
+  }
+  .result-tarot-name-en {
+    font-family: var(--cinzel);
+    font-size: 11px;
+    color: var(--gold-light);
+    letter-spacing: 0.25em;
+    text-align: center;
+    z-index: 2;
+    line-height: 1.4;
+  }
+
+  .result-eyebrow {
+    text-align: center;
+    font-family: var(--cinzel);
+    font-size: 12px;
+    letter-spacing: 0.5em;
+    color: var(--gold-light);
+    margin-bottom: 14px;
+  }
+  .result-eyebrow-jp {
+    text-align: center;
+    font-family: var(--serif);
+    font-size: 12px;
+    letter-spacing: 0.3em;
+    color: var(--text-soft);
+    margin-bottom: 26px;
+  }
+  .result-type-name {
+    text-align: center;
+    font-family: var(--serif);
+    font-size: 25px;
+    font-weight: 600;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    letter-spacing: 0.08em;
+    color: var(--text-main);
+    text-shadow: 0 0 20px rgba(232, 201, 137, 0.2);
+  }
+
+  .result-card {
+    background:
+      linear-gradient(135deg, rgba(61, 45, 110, 0.7) 0%, rgba(42, 31, 78, 0.7) 100%);
+    border: 1px solid rgba(232, 201, 137, 0.5);
+    border-radius: 8px;
+    padding: 38px 28px;
+    margin: 26px 0;
+    backdrop-filter: blur(15px);
+    box-shadow:
+      0 8px 40px rgba(0, 0, 0, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    position: relative;
+  }
+  .result-card::before, .result-card::after {
+    content: "";
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--gold);
+  }
+  .result-card::before {
+    top: -1px; left: -1px;
+    border-right: none;
+    border-bottom: none;
+  }
+  .result-card::after {
+    bottom: -1px; right: -1px;
+    border-left: none;
+    border-top: none;
+  }
+
+  .result-section-title {
+    font-family: var(--cinzel);
+    font-size: 11px;
+    letter-spacing: 0.5em;
+    color: var(--gold-light);
+    margin-bottom: 8px;
+    text-align: center;
+  }
+  .result-section-title-jp {
+    font-family: var(--serif);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    color: var(--pink-light);
+    margin-bottom: 18px;
+    text-align: center;
+    display: block;
+  }
+  .result-section-title-jp::before, .result-section-title-jp::after {
+    content: "✦";
+    margin: 0 12px;
+    color: var(--gold);
+    font-size: 11px;
+  }
+  .result-text {
+    font-family: var(--maru);
+    font-size: 14.5px;
+    color: var(--text-main);
+    line-height: 2.05;
+    letter-spacing: 0.05em;
+  }
+  .result-text + .result-section-title { margin-top: 36px; }
+
+  .result-hint-list {
+    list-style: none;
+    margin-top: 8px;
+  }
+  .result-hint-list li {
+    padding: 12px 0 12px 26px;
+    position: relative;
+    font-size: 14px;
+    line-height: 1.85;
+    border-bottom: 1px dashed rgba(232, 201, 137, 0.2);
+  }
+  .result-hint-list li:last-child { border-bottom: none; }
+  .result-hint-list li::before {
+    content: "❋";
+    position: absolute;
+    left: 4px;
+    top: 13px;
+    color: var(--pink-mid);
+    font-size: 13px;
+  }
+
+  /* ===== LINE誘導 ===== */
+  .line-section {
+    background:
+      linear-gradient(135deg, rgba(245, 198, 220, 0.2) 0%, rgba(232, 201, 137, 0.15) 50%, rgba(184, 156, 219, 0.2) 100%);
+    border: 1px solid rgba(232, 201, 137, 0.6);
+    border-radius: 10px;
+    padding: 38px 24px;
+    margin: 44px 0 26px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    position: relative;
+  }
+  .line-section::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 1px solid rgba(232, 201, 137, 0.3);
+    border-radius: 6px;
+    pointer-events: none;
+  }
+  .line-eyebrow {
+    font-family: var(--cinzel);
+    font-size: 11px;
+    letter-spacing: 0.5em;
+    color: var(--gold-light);
+    margin-bottom: 10px;
+  }
+  .line-eyebrow-jp {
+    font-family: var(--serif);
+    font-size: 12px;
+    letter-spacing: 0.3em;
+    color: var(--pink-light);
+    margin-bottom: 18px;
+  }
+  .line-title {
+    font-family: var(--serif);
+    font-size: 19px;
+    font-weight: 500;
+    line-height: 1.7;
+    margin-bottom: 20px;
+    letter-spacing: 0.06em;
+  }
+  .line-title .accent {
+    color: var(--pink-mid);
+    font-weight: 600;
+  }
+  .line-gift {
+    display: inline-block;
+    padding: 8px 22px;
+    background: rgba(245, 198, 220, 0.2);
+    border: 1px solid rgba(245, 198, 220, 0.5);
+    border-radius: 50px;
+    font-size: 12.5px;
+    letter-spacing: 0.18em;
+    color: var(--pink-light);
+    margin-bottom: 22px;
+    font-weight: 500;
+    font-family: var(--serif);
+  }
+  .line-text {
+    font-size: 13.5px;
+    color: var(--text-soft);
+    line-height: 2;
+    margin-bottom: 26px;
+    letter-spacing: 0.05em;
+  }
+  .line-btn {
+    display: inline-block;
+    padding: 17px 44px;
+    background: linear-gradient(135deg, #06c755 0%, #04a748 100%);
+    color: white;
+    font-family: var(--maru);
+    font-weight: 700;
+    font-size: 14.5px;
+    letter-spacing: 0.22em;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow:
+      0 4px 24px rgba(6, 199, 85, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  }
+  .line-btn:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 6px 28px rgba(6, 199, 85, 0.6),
+      inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  }
+  .line-btn::before {
+    content: "❋ ";
+  }
+  .line-note {
+    margin-top: 14px;
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.15em;
+  }
+
+  .restart-btn {
+    display: block;
+    margin: 36px auto 0;
+    background: transparent;
+    border: 1px solid rgba(232, 201, 137, 0.4);
+    color: var(--gold-light);
+    font-family: var(--cinzel);
+    padding: 13px 32px;
+    border-radius: 50px;
+    font-size: 11px;
+    letter-spacing: 0.4em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  .restart-btn:hover {
+    border-color: var(--pink-mid);
+    color: var(--pink-light);
+  }
+
+  /* ===== フッター ===== */
+  footer {
+    text-align: center;
+    padding: 44px 20px 30px;
+    color: var(--text-muted);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    border-top: 1px solid rgba(232, 201, 137, 0.15);
+    margin-top: 40px;
+  }
+  footer .footer-name {
+    font-family: var(--script);
+    color: var(--gold-light);
+    font-size: 32px;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+    display: block;
+    text-shadow: 0 0 15px rgba(232, 201, 137, 0.4);
+  }
+  footer .footer-jp {
+    font-family: var(--serif);
+    font-size: 12px;
+    letter-spacing: 0.3em;
+    color: var(--text-soft);
+    display: block;
+    margin-bottom: 12px;
+  }
+
+  .fade-in {
+    animation: fadeIn 0.6s ease-out;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 480px) {
+    .hero-copy { font-size: 26px; }
+    .icon-wrap { width: 160px; height: 160px; }
+    .question { font-size: 17px; }
+    .result-type-name { font-size: 20px; }
+    .hero-name { font-size: 36px; }
+    .bg-moon { width: 160px; height: 160px; right: -50px; }
+    .horoscope-bg { width: 480px; height: 480px; }
+    .div-card { width: 78px; padding: 12px 6px; }
+    .div-card-jp { font-size: 12px; }
+    .result-tarot { width: 140px; height: 210px; }
+    .result-tarot-symbol { width: 60px; height: 60px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 背景の固定装飾 -->
+<div class="bg-fixed">
+  <div class="smoke smoke-1"></div>
+  <div class="smoke smoke-2"></div>
+  <div class="smoke smoke-3"></div>
+
+  <!-- ホロスコープ円 -->
+  <svg class="horoscope-bg" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="horoFill" cx="50%" cy="50%">
+        <stop offset="60%" stop-color="transparent"/>
+        <stop offset="100%" stop-color="rgba(232, 201, 137, 0.1)"/>
+      </radialGradient>
+    </defs>
+    <!-- 外側の円 -->
+    <circle cx="300" cy="300" r="290" fill="none" stroke="#e8c989" stroke-width="1"/>
+    <circle cx="300" cy="300" r="270" fill="none" stroke="#e8c989" stroke-width="0.5"/>
+    <circle cx="300" cy="300" r="220" fill="none" stroke="#e8c989" stroke-width="0.5"/>
+    <circle cx="300" cy="300" r="180" fill="none" stroke="#e8c989" stroke-width="0.5"/>
+    <circle cx="300" cy="300" r="130" fill="none" stroke="#e8c989" stroke-width="0.5"/>
+
+    <!-- 12分割の線 -->
+    <g stroke="#e8c989" stroke-width="0.5" opacity="0.7">
+      <line x1="300" y1="10" x2="300" y2="590"/>
+      <line x1="10" y1="300" x2="590" y2="300"/>
+      <line x1="95" y1="95" x2="505" y2="505"/>
+      <line x1="505" y1="95" x2="95" y2="505"/>
+      <line x1="155" y1="35" x2="445" y2="565"/>
+      <line x1="445" y1="35" x2="155" y2="565"/>
+      <line x1="35" y1="155" x2="565" y2="445"/>
+      <line x1="565" y1="155" x2="35" y2="445"/>
+    </g>
+
+    <!-- 12星座記号 -->
+    <g font-family="serif" font-size="22" fill="#e8c989" text-anchor="middle">
+      <text x="300" y="40">♈</text>
+      <text x="450" y="80">♉</text>
+      <text x="540" y="180">♊</text>
+      <text x="570" y="310">♋</text>
+      <text x="540" y="430">♌</text>
+      <text x="450" y="530">♍</text>
+      <text x="300" y="575">♎</text>
+      <text x="150" y="530">♏</text>
+      <text x="60" y="430">♐</text>
+      <text x="30" y="310">♑</text>
+      <text x="60" y="180">♒</text>
+      <text x="150" y="80">♓</text>
+    </g>
+
+    <!-- 中心の五芒星 -->
+    <g transform="translate(300, 300)">
+      <polygon points="0,-50 11.8,-15.5 47.6,-15.5 18.5,8 29.4,42.5 0,21 -29.4,42.5 -18.5,8 -47.6,-15.5 -11.8,-15.5"
+        fill="none" stroke="#e8c989" stroke-width="1" opacity="0.8"/>
+    </g>
+  </svg>
+
+  <!-- 月 -->
+  <svg class="bg-moon" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="moonGrad" cx="40%" cy="40%">
+        <stop offset="0%" stop-color="#fff8f0"/>
+        <stop offset="60%" stop-color="#f5dfa8"/>
+        <stop offset="100%" stop-color="#c9a558"/>
+      </radialGradient>
+    </defs>
+    <circle cx="100" cy="100" r="80" fill="url(#moonGrad)" opacity="0.7"/>
+    <circle cx="115" cy="95" r="80" fill="#1a103a"/>
+  </svg>
+</div>
+
+<div class="stars" id="stars"></div>
+
+<div class="container">
+
+  <!-- ===== トップ画面 ===== -->
+  <div class="screen" id="screen-top">
+    <section class="hero">
+      <div class="hero-tarot-deco">
+        <span class="tarot-mini">VII</span>
+        <svg class="pentacle" viewBox="0 0 30 30">
+          <circle cx="15" cy="15" r="13" fill="none" stroke="#e8c989" stroke-width="0.6"/>
+          <polygon points="15,4 18.5,12.5 27,12.5 20.2,18 22.7,26.5 15,21 7.3,26.5 9.8,18 3,12.5 11.5,12.5"
+            fill="none" stroke="#e8c989" stroke-width="0.6"/>
+        </svg>
+        <span class="tarot-mini">XVIII</span>
+      </div>
+
+      <div class="icon-wrap">
+        <div class="icon-orbit"></div>
+        <div class="icon-glow"></div>
+        <div class="icon-ring"></div>
+        <img src="tsumugi-icon.jpg" alt="紬" class="hero-icon">
+      </div>
+
+      <div class="hero-name">Tsumugi</div>
+      <div class="hero-subname">L O V E ・ T A R O T</div>
+      <div class="hero-japanese">─ 紬 ─ 恋愛タロット占い</div>
+
+      <div class="hero-copy-wrap">
+        <h1 class="hero-copy">
+          曖昧な関係に、<br>
+          <span class="accent">終止符</span>を。
+        </h1>
+      </div>
+      <p class="hero-sub">
+        報われない恋から抜け出すヒントを<br>
+        <span class="gold">タロット × ホロスコープ</span>で読み解く
+      </p>
+
+      <div class="ornament">
+        <div class="line"></div>
+        <div class="symbol">✦ ⋆ ✦</div>
+        <div class="line"></div>
+      </div>
+
+      <!-- 占術紹介 -->
+      <div class="divination-intro">
+        <div class="divination-cards">
+          <div class="div-card">
+            <div class="div-card-symbol">☽</div>
+            <div class="div-card-jp">タロット</div>
+            <div class="div-card-en">TAROT</div>
+          </div>
+          <div class="div-card">
+            <div class="div-card-symbol">☉</div>
+            <div class="div-card-jp">星読み</div>
+            <div class="div-card-en">ASTROLOGY</div>
+          </div>
+          <div class="div-card">
+            <div class="div-card-symbol">✧</div>
+            <div class="div-card-jp">恋愛鑑定</div>
+            <div class="div-card-en">LOVE READING</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about">
+      <div class="about-eyebrow">F R E E ・ R E A D I N G</div>
+      <h2 class="about-headline">
+        <span class="small">─ 今の恋、どうしたらいい？ ─</span>
+        無料恋愛鑑定
+      </h2>
+      <p class="about-text">
+        彼の気持ちを当てるだけじゃなく、<br>
+        <span class="pink">今の関係性と恋の流れ</span>を読み解く。
+      </p>
+      <p class="about-text">
+        追いかける恋から、<br>
+        <span class="pink">選ばれる恋へ</span>。
+      </p>
+
+      <div class="target-list">
+        <div class="target-list-title">F O R ・ Y O U</div>
+        <span class="target-list-jp">─ こんな方へ ─</span>
+        <ul>
+          <li>片想いの相手の気持ちが知りたい</li>
+          <li>復縁を諦めきれない</li>
+          <li>付き合っているのか曖昧で不安</li>
+          <li>音信不通の彼を待つべきか迷う</li>
+          <li>本命なのか、都合のいい存在なのか</li>
+        </ul>
+      </div>
+
+      <div class="cta-wrap">
+        <div class="cta-btn-wrap">
+          <button class="cta-btn" onclick="startQuiz()">鑑定をはじめる</button>
+        </div>
+        <div class="cta-note">A B O U T ・ 1 ・ M I N</div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== 診断画面 ===== -->
+  <div class="quiz-screen" id="screen-quiz">
+    <div class="progress-wrap">
+      <div class="progress-text" id="progress-text">QUESTION ・ 1 / 6</div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
+
+    <div id="question-area" class="fade-in"></div>
+
+    <div style="text-align:center;">
+      <a class="back-link" id="back-link" onclick="goBack()">← BACK</a>
+    </div>
+  </div>
+
+  <!-- ===== ローディング画面 ===== -->
+  <div class="loading-screen" id="screen-loading">
+    <div class="tarot-spread">
+      <div class="tarot-card-back"></div>
+      <div class="tarot-card-back"></div>
+      <div class="tarot-card-back"></div>
+    </div>
+    <div class="loading-text">カードを読み解いています</div>
+    <div class="loading-sub">R E A D I N G ・ Y O U R ・ L O V E</div>
+    <div class="loading-script">...</div>
+  </div>
+
+  <!-- ===== 結果画面 ===== -->
+  <div class="result-screen" id="screen-result">
+    <div class="fade-in">
+      <div class="result-eyebrow">Y O U R ・ C A R D</div>
+      <div class="result-eyebrow-jp">─ 導かれた一枚 ─</div>
+
+      <!-- タロットカード -->
+      <div class="result-tarot">
+        <div class="result-tarot-card">
+          <div class="result-tarot-num" id="result-num">I</div>
+          <svg class="result-tarot-symbol" id="result-symbol" viewBox="0 0 70 70"></svg>
+          <div class="result-tarot-name-en" id="result-name-en">─</div>
+        </div>
+      </div>
+
+      <h2 class="result-type-name" id="result-name">─</h2>
+
+      <div class="result-card">
+        <div class="result-section-title">M E S S A G E</div>
+        <span class="result-section-title-jp">託された言葉</span>
+        <p class="result-text" id="result-message">─</p>
+
+        <div class="result-section-title">P R E S E N T</div>
+        <span class="result-section-title-jp">今の恋の状態</span>
+        <p class="result-text" id="result-state">─</p>
+
+        <div class="result-section-title">G U I D A N C E</div>
+        <span class="result-section-title-jp">あなたが意識するといいこと</span>
+        <ul class="result-hint-list" id="result-hints"></ul>
+      </div>
+
+      <!-- LINE導線 -->
+      <div class="line-section">
+        <div class="line-eyebrow">S P E C I A L ・ G I F T</div>
+        <div class="line-eyebrow-jp">─ 特別な贈りもの ─</div>
+        <h3 class="line-title">
+          鑑定結果に合わせた<br>
+          <span class="accent">恋のヒント</span>を、無料でお届け
+        </h3>
+        <div class="line-gift">🎁 恋が前に進む待ち受け画像</div>
+        <p class="line-text">
+          LINEに登録された方には、<br>
+          鑑定結果に合わせた恋のミニメッセージと、<br>
+          恋が前に進む待ち受け画像をプレゼント。
+        </p>
+        <a href="https://lin.ee/wAFBesu" class="line-btn" target="_blank" rel="noopener">LINEで受け取る</a>
+        <div class="line-note">登録は無料です</div>
+      </div>
+
+      <button class="restart-btn" onclick="restart()">A G A I N</button>
+    </div>
+  </div>
+
+  <footer>
+    <span class="footer-name">Tsumugi</span>
+    <span class="footer-jp">曖昧な関係に、終止符を。</span>
+    © Tsumugi - Love Tarot Reading
+  </footer>
+
+</div>
+
+<script>
+(function makeStars(){
+  const stars = document.getElementById('stars');
+  for (let i = 0; i < 100; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const r = Math.random();
+    if (r < 0.18) s.classList.add('gold');
+    else if (r < 0.3) s.classList.add('pink');
+    const size = Math.random() * 2.4 + 0.5;
+    s.style.width = size + 'px';
+    s.style.height = size + 'px';
+    s.style.top = Math.random() * 100 + '%';
+    s.style.left = Math.random() * 100 + '%';
+    s.style.animationDelay = Math.random() * 3 + 's';
+    s.style.animationDuration = (Math.random() * 2 + 2) + 's';
+    stars.appendChild(s);
+  }
+})();
+
+const questions = [
+  {
+    q: "今、あなたの恋はどんな状況ですか？",
+    options: [
+      { text: "気になる人がいる(片想い)", score: { A: 2, B: 1, C: 0, D: 0 } },
+      { text: "復縁したい元彼がいる", score: { A: 0, B: 1, C: 2, D: 1 } },
+      { text: "付き合っているか曖昧な関係", score: { A: 0, B: 0, C: 2, D: 2 } },
+      { text: "音信不通でずっと連絡がない", score: { A: 0, B: 1, C: 1, D: 2 } }
+    ]
+  },
+  {
+    q: "彼との連絡頻度はどのくらいですか？",
+    options: [
+      { text: "ほぼ毎日やりとりがある", score: { A: 2, B: 1, C: 0, D: 0 } },
+      { text: "週に数回くらい", score: { A: 1, B: 2, C: 1, D: 0 } },
+      { text: "気が向いた時だけ来る感じ", score: { A: 0, B: 1, C: 2, D: 1 } },
+      { text: "ここ最近、ほとんど連絡がない", score: { A: 0, B: 0, C: 1, D: 2 } }
+    ]
+  },
+  {
+    q: "彼からの連絡を待っているとき、あなたは…",
+    options: [
+      { text: "いつ来るかなと、ワクワクしている", score: { A: 2, B: 1, C: 0, D: 0 } },
+      { text: "来なくても気にしないようにしている", score: { A: 1, B: 2, C: 0, D: 1 } },
+      { text: "返信が来ないと不安で何度も見てしまう", score: { A: 0, B: 0, C: 2, D: 1 } },
+      { text: "もう期待しない方がいいと思っている", score: { A: 0, B: 0, C: 1, D: 2 } }
+    ]
+  },
+  {
+    q: "彼との関係について、一番近い気持ちは？",
+    options: [
+      { text: "少しずつ距離が縮まっている気がする", score: { A: 2, B: 1, C: 0, D: 0 } },
+      { text: "進展はないけど、悪い感じもしない", score: { A: 1, B: 2, C: 1, D: 0 } },
+      { text: "好きだけど、本音が見えなくて苦しい", score: { A: 0, B: 0, C: 2, D: 1 } },
+      { text: "自分ばかり想っている気がする", score: { A: 0, B: 0, C: 1, D: 2 } }
+    ]
+  },
+  {
+    q: "もし彼に「友達でいよう」と言われたら？",
+    options: [
+      { text: "そんなはずない、まだ可能性がある", score: { A: 2, B: 1, C: 1, D: 0 } },
+      { text: "今はそう、また変わるかもしれない", score: { A: 1, B: 2, C: 1, D: 0 } },
+      { text: "ショックだけど、関係は続けたい", score: { A: 0, B: 0, C: 2, D: 1 } },
+      { text: "やっぱり、と納得してしまうかも", score: { A: 0, B: 0, C: 1, D: 2 } }
+    ]
+  },
+  {
+    q: "今、あなたが一番ほしいものは？",
+    options: [
+      { text: "恋を前に進めるためのヒント", score: { A: 2, B: 1, C: 0, D: 0 } },
+      { text: "焦らず動くべきタイミング", score: { A: 1, B: 2, C: 1, D: 0 } },
+      { text: "彼の本当の気持ちを知ること", score: { A: 0, B: 1, C: 2, D: 1 } },
+      { text: "この恋を続けていいのか判断", score: { A: 0, B: 0, C: 1, D: 2 } }
+    ]
+  }
+];
+
+// タロットシンボル(SVGパス)
+const tarotSymbols = {
+  A: `<g fill="none" stroke="#e8c989" stroke-width="1.2">
+        <!-- The Star : 八芒星 -->
+        <polygon points="35,5 38,28 60,30 40,38 50,60 35,45 20,60 30,38 10,30 32,28" fill="rgba(232,201,137,0.2)"/>
+        <circle cx="35" cy="35" r="3" fill="#f5dfa8"/>
+      </g>`,
+  B: `<g fill="none" stroke="#e8c989" stroke-width="1.2">
+        <!-- The Moon : 月 -->
+        <path d="M 25,12 A 23,23 0 1,0 25,58 A 17,23 0 1,1 25,12 Z" fill="rgba(232,201,137,0.2)"/>
+        <circle cx="48" cy="22" r="1.5" fill="#f5dfa8"/>
+        <circle cx="55" cy="38" r="1.5" fill="#f5dfa8"/>
+      </g>`,
+  C: `<g fill="none" stroke="#e8c989" stroke-width="1.2">
+        <!-- The Lovers : ハート＋鍵 -->
+        <path d="M 35,55 C 20,42 10,30 18,20 C 24,12 32,18 35,25 C 38,18 46,12 52,20 C 60,30 50,42 35,55 Z" fill="rgba(232,201,137,0.15)"/>
+        <line x1="35" y1="25" x2="35" y2="55" stroke="#f5dfa8" stroke-width="0.8" stroke-dasharray="2,2"/>
+      </g>`,
+  D: `<g fill="none" stroke="#e8c989" stroke-width="1.2">
+        <!-- The High Priestess : 月＋柱 -->
+        <circle cx="35" cy="20" r="10" fill="rgba(232,201,137,0.2)"/>
+        <path d="M 35,12 A 8,8 0 0,0 35,28 A 6,8 0 0,1 35,12 Z" fill="#f5dfa8" opacity="0.6"/>
+        <line x1="20" y1="40" x2="20" y2="62" stroke="#e8c989" stroke-width="2"/>
+        <line x1="50" y1="40" x2="50" y2="62" stroke="#e8c989" stroke-width="2"/>
+        <line x1="15" y1="40" x2="55" y2="40" stroke="#e8c989" stroke-width="1"/>
+      </g>`
+};
+
+const results = {
+  A: {
+    num: "★ XVII ★",
+    nameEn: "THE STAR",
+    name: "距離が少しずつ近づいている恋",
+    message: "今のあなたの恋は、ゆっくりと、けれど確かに前に進んでいます。彼のなかにもあなたへの関心が育ちはじめていて、これからのタイミング次第で関係が深まっていく可能性を秘めた恋です。",
+    state: "二人の距離は、無理に縮めようとしなくても自然と近づいていく流れの中にあります。今は焦らず、相手のペースに寄り添いながら、自分らしさを大切にして過ごす時期。あなたの落ち着いた態度が、彼の気持ちをさらに動かしていきます。",
+    hints: [
+      "返信を待つ時間も、自分を大切にする時間に変える",
+      "彼のペースを尊重しながら、自分のリズムも崩さない",
+      "「追いかける」より「魅力を磨く」を意識する",
+      "小さな共通点や会話を大切に積み重ねていく"
+    ]
+  },
+  B: {
+    num: "★ XVIII ★",
+    nameEn: "THE MOON",
+    name: "タイミングを見ながら整えたい恋",
+    message: "今のあなたの恋は、動かそうとするより、整えるべき時期にあります。彼の気持ちが定まらないのではなく、今はまだ恋が動くタイミングが来ていない、それだけのこと。焦らず流れを読むことで道が拓けていきます。",
+    state: "関係そのものは悪くありません。けれど今すぐ前に進めようと急ぐと、せっかくの流れが乱れてしまうかもしれない時期です。彼の状況や気持ちの揺らぎを見ながら、自分のなかの軸を整えていくことが、結果的に一番の近道になります。",
+    hints: [
+      "「今動くべきか」を直感ではなく流れで判断する",
+      "彼の状況や生活のリズムを観察してみる",
+      "自分の予定や時間を充実させて余裕をつくる",
+      "言葉より、態度や雰囲気で伝えることを意識する"
+    ]
+  },
+  C: {
+    num: "★ VI ★",
+    nameEn: "THE LOVERS",
+    name: "関係の本音を見た方がいい恋",
+    message: "今のあなたの恋は、彼の気持ちを知ることよりも、二人の関係そのものを見つめ直すべきタイミングに来ています。曖昧な空気のなかで揺れ続けるより、関係の本質に向き合うことで、本当に進むべき道が見えてくる恋です。",
+    state: "彼の言葉や態度に振り回され、本音が見えないまま不安だけが積もっていませんか。それは、あなたの読み違えではなく、関係そのものが曖昧な形になっているサイン。気持ちだけでなく「関係性」を一度見つめ直すことが、何よりの一歩になります。",
+    hints: [
+      "彼の気持ちより、二人の関係の状態を整理する",
+      "「都合のいい存在」になっていないか、自分に問いかける",
+      "今の関係で、あなた自身が満たされているかを見る",
+      "不安に飲まれず、一度落ち着いて流れを見極める"
+    ]
+  },
+  D: {
+    num: "★ II ★",
+    nameEn: "THE HIGH PRIESTESS",
+    name: "自分の気持ちを守りたい恋",
+    message: "今のあなたの恋は、相手を想う気持ち以上に、あなた自身の心が疲れはじめているサインを出しています。この恋は終わりという意味ではなく、まずあなたの気持ちを守ることが、結果的に恋の流れを変えていくタイミングです。",
+    state: "ずっと頑張ってきた分、あなたの心はもう十分すぎるほど想いを注いできました。今は彼に答えを求める前に、自分の気持ちに「もう大丈夫」と伝えてあげる時期。自分を大切にした瞬間から、恋の景色は静かに変わりはじめます。",
+    hints: [
+      "彼を想う時間と、自分を労る時間のバランスを取る",
+      "「待つ」と「諦める」の間にある「離れて整える」を選ぶ",
+      "自分が大切にされる恋とはどんな形か、改めて考える",
+      "心が軽くなる選択を、罪悪感なく選んでいい"
+    ]
+  }
+};
+
+let currentQ = 0;
+let answers = [];
+const totalQ = questions.length;
+
+function showScreen(id) {
+  document.querySelectorAll('#screen-top, #screen-quiz, #screen-loading, #screen-result')
+    .forEach(s => {
+      s.style.display = 'none';
+      s.classList.remove('active');
+    });
+  const target = document.getElementById(id);
+  if (target) {
+    target.style.display = 'block';
+    target.classList.add('active');
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function startQuiz() {
+  currentQ = 0;
+  answers = [];
+  showScreen('screen-quiz');
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = questions[currentQ];
+  const area = document.getElementById('question-area');
+  const progressText = document.getElementById('progress-text');
+  const progressFill = document.getElementById('progress-fill');
+  const backLink = document.getElementById('back-link');
+
+  progressText.textContent = `QUESTION ・ ${currentQ + 1} / ${totalQ}`;
+  progressFill.style.width = `${((currentQ) / totalQ) * 100}%`;
+  backLink.style.display = currentQ === 0 ? 'none' : 'inline-block';
+
+  area.classList.remove('fade-in');
+  void area.offsetWidth;
+  area.classList.add('fade-in');
+
+  let html = `<div class="question-card">
+    <div class="question-card-symbol">✦</div>
+    <div class="question">
+      <span class="question-num">Q ・ ${currentQ + 1}</span>
+      ${q.q}
+    </div>
+    <div class="options">`;
+  q.options.forEach((opt, i) => {
+    html += `<button class="option" onclick="selectOption(${i})">${opt.text}</button>`;
+  });
+  html += `</div></div>`;
+  area.innerHTML = html;
+}
+
+function selectOption(idx) {
+  answers[currentQ] = questions[currentQ].options[idx].score;
+  if (currentQ < totalQ - 1) {
+    currentQ++;
+    renderQuestion();
+    document.getElementById('progress-fill').style.width = `${((currentQ) / totalQ) * 100}%`;
+  } else {
+    finishQuiz();
+  }
+}
+
+function goBack() {
+  if (currentQ > 0) {
+    currentQ--;
+    renderQuestion();
+  }
+}
+
+function finishQuiz() {
+  showScreen('screen-loading');
+  const totals = { A: 0, B: 0, C: 0, D: 0 };
+  answers.forEach(a => {
+    Object.keys(a).forEach(k => totals[k] += a[k]);
+  });
+  let max = -1, type = 'A';
+  ['A', 'B', 'C', 'D'].forEach(k => {
+    if (totals[k] > max) { max = totals[k]; type = k; }
+  });
+  setTimeout(() => showResult(type), 2800);
+}
+
+function showResult(type) {
+  const r = results[type];
+  document.getElementById('result-num').textContent = r.num;
+  document.getElementById('result-name-en').textContent = r.nameEn;
+  document.getElementById('result-name').textContent = r.name;
+  document.getElementById('result-message').textContent = r.message;
+  document.getElementById('result-state').textContent = r.state;
+
+  // タロットシンボル
+  document.getElementById('result-symbol').innerHTML = tarotSymbols[type];
+
+  const hintList = document.getElementById('result-hints');
+  hintList.innerHTML = '';
+  r.hints.forEach(h => {
+    const li = document.createElement('li');
+    li.textContent = h;
+    hintList.appendChild(li);
+  });
+
+  showScreen('screen-result');
+}
+
+function restart() {
+  showScreen('screen-top');
+}
+
+showScreen('screen-top');
+</script>
+</body>
+</html>

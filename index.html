@@ -810,28 +810,50 @@
   /* 引いたタロットカード演出 */
   .result-tarot {
     position: relative;
-    width: 160px;
-    height: 240px;
-    margin: 0 auto 24px;
+    width: 184px;
+    height: 284px;
+    margin: 0 auto 28px;
     perspective: 1000px;
+  }
+  .result-tarot::before {
+    content: "";
+    position: absolute;
+    inset: -6px -28px -24px;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle, rgba(245, 223, 168, 0.58), transparent 52%),
+      radial-gradient(circle, rgba(255, 255, 255, 0.18), transparent 66%);
+    filter: blur(20px);
+    opacity: 0.9;
+    animation: auraPulse 4.5s ease-in-out infinite;
+  }
+  @keyframes auraPulse {
+    0%, 100% { opacity: 0.58; transform: scale(0.96); }
+    50% { opacity: 1; transform: scale(1.04); }
   }
   .result-tarot-card {
     width: 100%;
     height: 100%;
-    background: linear-gradient(135deg, #3a2868 0%, #28194e 60%, #1a103a 100%);
-    border: 2px solid var(--gold);
-    border-radius: 8px;
+    background:
+      radial-gradient(circle at 50% 28%, rgba(255, 255, 255, 0.82), transparent 24%),
+      radial-gradient(circle at 50% 58%, rgba(245, 223, 168, 0.34), transparent 45%),
+      linear-gradient(145deg, #fff8dc 0%, #e9c979 34%, #8e6127 36%, #32154a 43%, #14091f 100%);
+    border: 2px solid #fff1b8;
+    border-radius: 14px;
     position: relative;
     box-shadow:
-      0 12px 40px rgba(0, 0, 0, 0.6),
-      0 0 30px rgba(232, 201, 137, 0.3),
-      inset 0 0 20px rgba(184, 156, 219, 0.15);
+      0 24px 66px rgba(0, 0, 0, 0.76),
+      0 0 0 5px rgba(232, 201, 137, 0.16),
+      0 0 42px rgba(245, 223, 168, 0.55),
+      inset 0 0 0 1px rgba(87, 48, 17, 0.38),
+      inset 0 0 34px rgba(255, 244, 198, 0.38);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 16px;
+    padding: 20px 14px 18px;
     animation: cardReveal 1s ease-out;
+    overflow: hidden;
   }
   @keyframes cardReveal {
     from { opacity: 0; transform: rotateY(-180deg) translateY(-30px); }
@@ -840,33 +862,78 @@
   .result-tarot-card::before {
     content: "";
     position: absolute;
-    inset: 6px;
-    border: 1px solid rgba(232, 201, 137, 0.5);
-    border-radius: 4px;
+    inset: 10px;
+    border: 1px solid rgba(97, 53, 21, 0.58);
+    border-radius: 10px;
+    background:
+      radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.34), transparent 32%),
+      linear-gradient(90deg, transparent 0 12px, rgba(97, 53, 21, 0.46) 12px 13px, transparent 13px calc(100% - 13px), rgba(97, 53, 21, 0.46) calc(100% - 13px) calc(100% - 12px), transparent calc(100% - 12px)),
+      linear-gradient(180deg, transparent 0 12px, rgba(97, 53, 21, 0.46) 12px 13px, transparent 13px calc(100% - 13px), rgba(97, 53, 21, 0.46) calc(100% - 13px) calc(100% - 12px), transparent calc(100% - 12px));
     pointer-events: none;
+  }
+  .result-tarot-card::after {
+    content: "✦";
+    position: absolute;
+    left: 50%;
+    bottom: 18px;
+    transform: translateX(-50%);
+    color: rgba(245, 223, 168, 0.78);
+    font-size: 13px;
+    text-shadow: 0 0 12px rgba(245, 223, 168, 0.7);
   }
   .result-tarot-num {
     font-family: var(--cinzel);
-    font-size: 14px;
-    color: var(--gold-light);
-    letter-spacing: 0.4em;
-    margin-bottom: 8px;
+    font-size: 13px;
+    color: #2b1730;
+    letter-spacing: 0.32em;
+    margin-bottom: 12px;
     z-index: 2;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.52);
   }
   .result-tarot-symbol {
-    width: 70px;
-    height: 70px;
-    margin-bottom: 10px;
+    width: 116px;
+    height: 116px;
+    margin-bottom: 14px;
     z-index: 2;
+    overflow: visible;
+    filter:
+      drop-shadow(0 2px 0 rgba(255, 255, 255, 0.5))
+      drop-shadow(0 0 12px rgba(79, 35, 88, 0.42));
   }
   .result-tarot-name-en {
     font-family: var(--cinzel);
-    font-size: 11px;
-    color: var(--gold-light);
-    letter-spacing: 0.25em;
+    font-size: 10.5px;
+    color: #2b1730;
+    letter-spacing: 0.22em;
     text-align: center;
     z-index: 2;
     line-height: 1.4;
+    width: 100%;
+    padding-top: 12px;
+    border-top: 1px solid rgba(97, 53, 21, 0.24);
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.52);
+  }
+  .result-tarot-card[data-type="A"] {
+    background:
+      radial-gradient(circle at 50% 34%, rgba(255, 255, 255, 0.9), transparent 27%),
+      radial-gradient(circle at 24% 22%, rgba(39, 49, 115,0.18), transparent 2px),
+      radial-gradient(circle at 72% 28%, rgba(39, 49, 115,0.18), transparent 2px),
+      linear-gradient(145deg, #fff9dc 0%, #f1d894 35%, #c7963f 37%, #28316f 48%, #10143c 100%);
+  }
+  .result-tarot-card[data-type="B"] {
+    background:
+      radial-gradient(circle at 50% 30%, rgba(255, 255, 255, 0.88), transparent 27%),
+      linear-gradient(145deg, #fff6d8 0%, #edd08b 35%, #b8813a 37%, #2a204f 48%, #100d2b 100%);
+  }
+  .result-tarot-card[data-type="C"] {
+    background:
+      radial-gradient(circle at 48% 40%, rgba(255, 255, 255, 0.82), transparent 34%),
+      linear-gradient(145deg, #fff4df 0%, #efc982 35%, #b46b42 37%, #6e285f 50%, #1b0b2b 100%);
+  }
+  .result-tarot-card[data-type="D"] {
+    background:
+      radial-gradient(circle at 50% 30%, rgba(255, 255, 255, 0.84), transparent 28%),
+      linear-gradient(145deg, #fff8df 0%, #e9d39a 35%, #a98648 37%, #21325f 50%, #0d112d 100%);
   }
 
   .result-eyebrow {
@@ -1147,8 +1214,8 @@
     .horoscope-bg { width: 480px; height: 480px; }
     .div-card { width: 78px; padding: 12px 6px; }
     .div-card-jp { font-size: 12px; }
-    .result-tarot { width: 140px; height: 210px; }
-    .result-tarot-symbol { width: 60px; height: 60px; }
+    .result-tarot { width: 168px; height: 258px; }
+    .result-tarot-symbol { width: 104px; height: 104px; }
   }
 </style>
 </head>
@@ -1363,9 +1430,9 @@
 
       <!-- タロットカード -->
       <div class="result-tarot">
-        <div class="result-tarot-card">
+        <div class="result-tarot-card" id="result-tarot-card">
           <div class="result-tarot-num" id="result-num">I</div>
-          <svg class="result-tarot-symbol" id="result-symbol" viewBox="0 0 70 70"></svg>
+          <svg class="result-tarot-symbol" id="result-symbol" viewBox="0 0 120 120"></svg>
           <div class="result-tarot-name-en" id="result-name-en">─</div>
         </div>
       </div>
@@ -1397,10 +1464,9 @@
         <div class="line-gift">🎁 恋が前に進む待ち受け画像</div>
         <p class="line-text">
           LINEに登録された方には、<br>
-          鑑定結果に合わせた恋のミニメッセージと、<br>
           恋が前に進む待ち受け画像をプレゼント。
         </p>
-        <a href="https://lin.ee/wAFBesu" class="line-btn" target="_blank" rel="noopener">LINEで受け取る</a>
+        <a href="https://lin.ee/6iUNZP0" class="line-btn">LINEで受け取る</a>
         <div class="line-note">登録は無料です</div>
       </div>
 
@@ -1495,29 +1561,45 @@ const questions = [
 
 // タロットシンボル(SVGパス)
 const tarotSymbols = {
-  A: `<g fill="none" stroke="#e8c989" stroke-width="1.2">
-        <!-- The Star : 八芒星 -->
-        <polygon points="35,5 38,28 60,30 40,38 50,60 35,45 20,60 30,38 10,30 32,28" fill="rgba(232,201,137,0.2)"/>
-        <circle cx="35" cy="35" r="3" fill="#f5dfa8"/>
+  A: `<g fill="none" stroke="#5c3465" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="60" cy="60" r="48" opacity="0.35"/>
+        <circle cx="60" cy="60" r="34" opacity="0.26"/>
+        <polygon points="60,8 66,48 106,54 70,70 78,110 60,82 42,110 50,70 14,54 54,48" fill="rgba(245,223,168,0.16)"/>
+        <polygon points="60,25 66,54 95,60 66,66 60,95 54,66 25,60 54,54" fill="rgba(92,52,101,0.16)" stroke="#5c3465"/>
+        <path d="M32 86 C45 76, 50 72, 60 72 C70 72, 75 76, 88 86" opacity="0.55"/>
+        <circle cx="26" cy="30" r="2" fill="#6f3f75" stroke="none"/>
+        <circle cx="92" cy="30" r="1.8" fill="#6f3f75" stroke="none"/>
+        <circle cx="88" cy="92" r="1.5" fill="#6f3f75" stroke="none"/>
       </g>`,
-  B: `<g fill="none" stroke="#e8c989" stroke-width="1.2">
-        <!-- The Moon : 月 -->
-        <path d="M 25,12 A 23,23 0 1,0 25,58 A 17,23 0 1,1 25,12 Z" fill="rgba(232,201,137,0.2)"/>
-        <circle cx="48" cy="22" r="1.5" fill="#f5dfa8"/>
-        <circle cx="55" cy="38" r="1.5" fill="#f5dfa8"/>
+  B: `<g fill="none" stroke="#57336d" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="60" cy="60" r="48" opacity="0.3"/>
+        <path d="M50 18 A40 40 0 1 0 50 102 A29 40 0 1 1 50 18 Z" fill="rgba(87,51,109,0.14)" stroke="#57336d"/>
+        <path d="M31 87 C43 79, 50 76, 60 76 C71 76, 80 80, 91 88" opacity="0.5"/>
+        <path d="M36 94 C49 86, 67 86, 84 95" opacity="0.32"/>
+        <circle cx="82" cy="26" r="2" fill="#57336d" stroke="none"/>
+        <circle cx="94" cy="46" r="1.7" fill="#57336d" stroke="none"/>
+        <circle cx="77" cy="62" r="1.3" fill="#57336d" stroke="none"/>
+        <path d="M60 14 L63 24 L73 27 L63 30 L60 40 L57 30 L47 27 L57 24 Z" fill="rgba(232,201,137,0.2)"/>
       </g>`,
-  C: `<g fill="none" stroke="#e8c989" stroke-width="1.2">
-        <!-- The Lovers : ハート＋鍵 -->
-        <path d="M 35,55 C 20,42 10,30 18,20 C 24,12 32,18 35,25 C 38,18 46,12 52,20 C 60,30 50,42 35,55 Z" fill="rgba(232,201,137,0.15)"/>
-        <line x1="35" y1="25" x2="35" y2="55" stroke="#f5dfa8" stroke-width="0.8" stroke-dasharray="2,2"/>
+  C: `<g fill="none" stroke="#74355e" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="60" cy="60" r="48" opacity="0.28"/>
+        <path d="M60 93 C33 70 21 52 32 36 C42 21 56 35 60 47 C64 35 78 21 88 36 C99 52 87 70 60 93 Z" fill="rgba(116,53,94,0.16)" stroke="#74355e"/>
+        <path d="M43 46 C51 55, 69 55, 77 46" opacity="0.55"/>
+        <path d="M60 31 L64 43 L76 46 L64 50 L60 62 L56 50 L44 46 L56 43 Z" fill="rgba(232,201,137,0.2)"/>
+        <path d="M28 88 C42 78, 78 78, 92 88" opacity="0.38"/>
+        <circle cx="31" cy="28" r="1.7" fill="#74355e" stroke="none"/>
+        <circle cx="90" cy="29" r="1.7" fill="#74355e" stroke="none"/>
       </g>`,
-  D: `<g fill="none" stroke="#e8c989" stroke-width="1.2">
-        <!-- The High Priestess : 月＋柱 -->
-        <circle cx="35" cy="20" r="10" fill="rgba(232,201,137,0.2)"/>
-        <path d="M 35,12 A 8,8 0 0,0 35,28 A 6,8 0 0,1 35,12 Z" fill="#f5dfa8" opacity="0.6"/>
-        <line x1="20" y1="40" x2="20" y2="62" stroke="#e8c989" stroke-width="2"/>
-        <line x1="50" y1="40" x2="50" y2="62" stroke="#e8c989" stroke-width="2"/>
-        <line x1="15" y1="40" x2="55" y2="40" stroke="#e8c989" stroke-width="1"/>
+  D: `<g fill="none" stroke="#33416f" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="60" cy="60" r="48" opacity="0.28"/>
+        <path d="M47 16 A20 20 0 1 0 47 56 A14 20 0 1 1 47 16 Z" fill="rgba(51,65,111,0.14)" stroke="#33416f"/>
+        <line x1="35" y1="58" x2="35" y2="98" stroke-width="3"/>
+        <line x1="85" y1="58" x2="85" y2="98" stroke-width="3"/>
+        <path d="M28 58 H92" />
+        <path d="M28 98 H92" />
+        <path d="M45 72 C53 64, 67 64, 75 72 C70 82, 50 82, 45 72 Z" fill="rgba(51,65,111,0.12)" stroke="#33416f"/>
+        <path d="M60 37 L63 47 L73 50 L63 53 L60 63 L57 53 L47 50 L57 47 Z" fill="rgba(232,201,137,0.2)"/>
+        <circle cx="60" cy="86" r="2" fill="#33416f" stroke="none"/>
       </g>`
 };
 
@@ -1663,6 +1745,7 @@ function finishQuiz() {
 
 function showResult(type) {
   const r = results[type];
+  document.getElementById('result-tarot-card').dataset.type = type;
   document.getElementById('result-num').textContent = r.num;
   document.getElementById('result-name-en').textContent = r.nameEn;
   document.getElementById('result-name').textContent = r.name;
